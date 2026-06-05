@@ -53,7 +53,7 @@ abstract class AbstractSolrBackendFactory extends BackendFactory
     protected function createBackend(Connector $connector)
     {
         $backend = new Backend($connector);
-        $config = $this->config->get($this->mainConfig);
+        $config = $this->configManager->get($this->mainConfig);
         $pageSize = $config->Index->record_batch_size ?? 100;
         if ($pageSize > $config->Index->maxBooleanClauses ?? $pageSize) {
             $pageSize = $config->Index->maxBooleanClauses;

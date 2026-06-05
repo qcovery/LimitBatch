@@ -62,7 +62,7 @@ class SolrDefaultBackendFactory extends AbstractSolrBackendFactory
      */
     protected function getSolrCore()
     {
-        $config = $this->config->get($this->mainConfig);
+        $config = $this->configManager->get($this->mainConfig);
         return isset($config->Index->default_core)
             ? $config->Index->default_core : 'biblio';
     }
